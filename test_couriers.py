@@ -13,7 +13,7 @@ load_dotenv()
 @pytest.fixture
 def client():
     """Создаёт и возвращает экземпляр CourierAPIClient с данными из окружения."""
-    base_url = os.getenv("API_BASE_URL", "http://127.0.0")
+    base_url = os.getenv("API_BASE_URL", "http://127.0.0.1:5001/api")
     auth_token = os.getenv("AUTH_TOKEN", "test_token_123")
     return CourierAPIClient(base_url=base_url, auth_token=auth_token)
 
@@ -34,11 +34,9 @@ class TestCourierHelpers:
 
     def test_get_courier_by_id(self, client):
         """Получение курьера с id=1 (зашит в fake_api)."""
-<<<<<<< HEAD
+
         courier = client.get_courier_by_id(1)
-=======
-        courier = get_courier_by_id(0)
->>>>>>> conflict-branch
+
         assert courier["id"] == 1
         assert courier["first_name"] == "Иван"
 
