@@ -23,7 +23,7 @@ class TestCourierHelpers:
 
     def test_get_courier_by_id(self):
         """Получение курьера с id=1 (зашит в fake_api)."""
-        courier = get_courier_by_id(1)
+        courier = get_courier_by_id(0)
         assert courier["id"] == 1
         assert courier["first_name"] == "Иван"
 
